@@ -1,0 +1,63 @@
+body {
+  background: #f6f7fb;
+  color: #1f2933;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+}
+
+.hero {
+  background: linear-gradient(120deg, rgba(31, 41, 55, 0.88), rgba(11, 99, 130, 0.82)),
+    url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1600&q=80') center/cover;
+  color: #fff;
+  padding: 5rem 0;
+}
+
+.product-image {
+  height: 210px;
+  object-fit: cover;
+}
+
+.detail-image {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+}
+
+.toolbar {
+  background: #fff;
+  border: 1px solid #dde3ea;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.table-card,
+.panel {
+  background: #fff;
+  border: 1px solid #dde3ea;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.rating {
+  color: #f59e0b;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 3rem 0;
+  }
+
+  .product-image {
+    height: 180px;
+  }
+}
+

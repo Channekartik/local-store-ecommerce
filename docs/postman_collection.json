@@ -1,0 +1,81 @@
+{
+  "info": {
+    "name": "Local Store E-Commerce API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register",
+        "body": { "mode": "raw", "raw": "{\"username\":\"newcustomer\",\"email\":\"newcustomer@example.com\",\"password\":\"password\",\"role\":\"CUSTOMER\"}" }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": { "mode": "raw", "raw": "{\"email\":\"customer@localstore.com\",\"password\":\"password\"}" }
+      }
+    },
+    {
+      "name": "List Products",
+      "request": { "method": "GET", "url": "{{baseUrl}}/products?size=8&sort=name,asc" }
+    },
+    {
+      "name": "Get Product",
+      "request": { "method": "GET", "url": "{{baseUrl}}/products/1" }
+    },
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/products",
+        "body": { "mode": "raw", "raw": "{\"name\":\"Local Honey\",\"description\":\"Raw wildflower honey.\",\"category\":\"Pantry\",\"price\":8.99,\"stockQuantity\":25,\"imageUrl\":\"https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=900&q=80\"}" }
+      }
+    },
+    {
+      "name": "Add To Cart",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/cart/add",
+        "body": { "mode": "raw", "raw": "{\"productId\":1,\"quantity\":2}" }
+      }
+    },
+    {
+      "name": "Get Cart",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/cart" }
+    },
+    {
+      "name": "Place Order",
+      "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/orders" }
+    },
+    {
+      "name": "List Orders",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/orders" }
+    },
+    {
+      "name": "Create Review",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/reviews",
+        "body": { "mode": "raw", "raw": "{\"productId\":1,\"rating\":5,\"comment\":\"Excellent quality.\"}" }
+      }
+    },
+    {
+      "name": "Reviews By Product",
+      "request": { "method": "GET", "url": "{{baseUrl}}/reviews/product/1" }
+    }
+  ]
+}

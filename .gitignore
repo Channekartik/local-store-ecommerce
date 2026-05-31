@@ -1,0 +1,19 @@
+# Maven
+backend/target/
+
+# Videos
+*.mp4
+
+# Frontend
+frontend/node_modules/
+
+# Build
+frontend/build/
+
+# IDE
+.vscode/
+.idea/
+
+backend/target/
+*.mp4
+node_modules/
