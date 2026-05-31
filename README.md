@@ -1,5 +1,6 @@
 # Local Store E-Commerce Platform
-
+**#Prodigy InfoTech Task-3
+**
 Complete full-stack local store e-commerce application built with React, Spring Boot 3, JWT security, JPA, and MySQL 8.
 
 ## Project Structure
